@@ -59,6 +59,43 @@ class DuskToDawnTemplate extends BaseTemplate {
 	}
 
 	/**
+	 * Backwards compatibility method to get personal tools the "classic" way, merging
+	 * the user-interface-preferences, user-page, notifications and user-menu menus (T422975).
+	 *
+	 * @return array
+	 */
+	private function getPersonalToolsClassic() {
+		$cNav = $this->get( 'content_navigation' );
+		$personalTools = array_merge(
+			$cNav['user-interface-preferences'],
+			$cNav['user-page'],
+			$cNav['notifications'],
+			$cNav['user-menu']
+		);
+
+		return $this->getSkin()->getPersonalToolsForMakeListItem( $personalTools );
+	}
+
+	/**
+	 * Backwards compatibility method to get content actions the "classic" way, merging
+	 * the non-personal menus from content_navigation (T423303).
+	 *
+	 * @return array
+	 */
+	private function getContentActionsClassic() {
+		$cNav = $this->get( 'content_navigation' );
+		$contentActions = [];
+		$menus = $this->getSkin()->getOptions()['menus'];
+		$contentActionMenus = array_diff( $menus, [
+			'user-menu', 'notifications', 'user-interface-preferences', 'user-page'
+		] );
+		foreach ( $contentActionMenus as $key ) {
+			$contentActions = array_merge( $contentActions, $cNav[$key] );
+		}
+		return $contentActions;
+	}
+
+	/**
 	 * Template filter callback for the Dusk To Dawn skin.
 	 * Takes an associative array of data set from a SkinTemplate-based
 	 * class, and a wrapper for MediaWiki's localization database, and
@@ -217,7 +254,7 @@ class DuskToDawnTemplate extends BaseTemplate {
 	}
 
 	function renderPersonalTools() {
-		$this->customBox( 'personal', $this->getPersonalTools() );
+		$this->customBox( 'personal', $this->getPersonalToolsClassic() );
 	}
 
 	function searchBox() {
@@ -257,7 +294,7 @@ class DuskToDawnTemplate extends BaseTemplate {
 	<aside id="p-cactions" class="portlet widget" role="navigation">
 		<h1 class="widget-title"><?php $this->msg( 'views' ) ?></h1>
 			<ul><?php
-				foreach ( $this->data['content_actions'] as $key => $tab ) {
+				foreach ( $this->getContentActionsClassic() as $key => $tab ) {
 					echo '
 				' . $this->makeListItem( $key, $tab );
 				} ?>

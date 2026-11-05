@@ -12,7 +12,7 @@
 	"license-name": "GPL-2.0-or-later",
 	"type": "skin",
 	"requires": {
-		"MediaWiki": ">= 1.43.0"
+		"MediaWiki": ">= 1.46"
 	},
 	"ValidSkinNames": {
 		"dusktodawn": {
@@ -22,6 +22,16 @@
 				"name": "dusktodawn",
 				"bodyOnly": true,
 				"template": "DuskToDawnTemplate",
+				"menus": [
+					"associated-pages",
+					"views",
+					"actions",
+					"variants",
+					"user-menu",
+					"notifications",
+					"user-interface-preferences",
+					"user-page"
+				],
 				"scripts": [
 					"skins.dusktodawn.audio"
 				],
