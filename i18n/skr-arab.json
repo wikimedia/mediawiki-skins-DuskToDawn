@@ -1,0 +1,13 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"dusktodawn-prefs-talkpage": "[[mw:Skin talk:DuskToDawn|{{int:talk}}]]",
+	"dusktodawn-desc": "ہک تاریک تھیم جیڑھی پراݨے انداز دے قدرتی سجاوٹ کوں جدید ڈیزائن تے ٹائپوگرافی نال رلیندی ہے",
+	"dusktodawn-jump-to-navigation": "نیویگیشن تے ونڄو",
+	"dusktodawn-jump-to-search": "تلاش تے ونڄو",
+	"dusktodawn-page-edited": "صفحہ آخری واری {{int:ago|$1}} سودھیا ڳیا",
+	"dusktodawn-page-edited-user": "صفحہ آخری واری {{int:ago|$1}} [[User:$2|$2]] سودھیا"
+}
